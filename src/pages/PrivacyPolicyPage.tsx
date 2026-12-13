@@ -234,10 +234,10 @@ export const PrivacyPolicyPage: React.FC = () => {
             <p className="font-semibold text-slate-800">
               Email:{' '}
               <a
-                href="mailto:socialpickleballleague@gmail.com"
+                href="mailto:dinklynz@gmail.com"
                 className="text-green-600 hover:text-green-700 underline"
               >
-                socialpickleballleague@gmail.com
+                dinklynz@gmail.com
               </a>
             </p>
           </div>
