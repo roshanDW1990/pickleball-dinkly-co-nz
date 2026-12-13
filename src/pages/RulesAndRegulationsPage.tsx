@@ -229,7 +229,7 @@ export const RulesAndRegulationsPage: React.FC = () => {
             </li>
             <li className="flex items-start">
               <span className="text-green-600 mr-2">•</span>
-              <span>If a dispute cannot be resolved between players, please email <a href="mailto:socialpickleballleague@gmail.com" className="text-green-600 hover:text-green-700 underline">socialpickleballleague@gmail.com</a> with full details.</span>
+              <span>If a dispute cannot be resolved between players, please email <a href="mailto:dinklynz@gmail.com" className="text-green-600 hover:text-green-700 underline">dinklynz@gmail.com</a> with full details.</span>
             </li>
             <li className="flex items-start">
               <span className="text-green-600 mr-2">•</span>

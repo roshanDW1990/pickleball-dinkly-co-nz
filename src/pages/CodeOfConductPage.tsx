@@ -277,7 +277,7 @@ export const CodeOfConductPage: React.FC = () => {
             </li>
             <li className="flex items-start">
               <span className="text-green-600 mr-2">•</span>
-              <span>Serious concerns, disputes, or breaches should be reported to <a href="mailto:socialpickleballleague@gmail.com" className="text-green-600 hover:text-green-700 underline">socialpickleballleague@gmail.com</a> with relevant details.</span>
+              <span>Serious concerns, disputes, or breaches should be reported to <a href="mailto:dinklynz@gmail.com" className="text-green-600 hover:text-green-700 underline">dinklynz@gmail.com</a> with relevant details.</span>
             </li>
             <li className="flex items-start">
               <span className="text-green-600 mr-2">•</span>
