@@ -128,12 +128,6 @@ export const SignInForm: React.FC<SignInFormProps> = ({ onSignIn, loading, onSwi
             </button>
           </p>
         </div>
-
-      <div className="mt-6 pt-6 border-t border-slate-200">
-        <p className="text-xs text-slate-500 text-center">
-          Demo credentials: john@pickleball.com / password
-        </p>
-      </div>
     </div>
   );
 };

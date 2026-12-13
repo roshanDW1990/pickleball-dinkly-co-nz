@@ -3,6 +3,17 @@ import { User, AuthState } from '../types';
 import { supabase } from '../lib/supabase';
 import { trackEvent } from '../lib/analytics';
 
+const CONNECTION_ERROR_MESSAGE = "We're having trouble connecting right now. Please try again in a few minutes.";
+
+const friendlyError = (error: unknown) => {
+  const message = error instanceof Error ? error.message : '';
+  if (!message) return 'An error occurred';
+  if (/failed to fetch|networkerror|load failed|network request failed/i.test(message)) {
+    return CONNECTION_ERROR_MESSAGE;
+  }
+  return message;
+};
+
 export const useAuth = () => {
   const [authState, setAuthState] = useState<AuthState>({
     isAuthenticated: false,
@@ -111,7 +122,7 @@ export const useAuth = () => {
 
       if (error) {
         setAuthState(prev => ({ ...prev, loading: false }));
-        return { success: false, error: error.message };
+        return { success: false, error: friendlyError(error) };
       }
 
       if (data.user) {
@@ -126,7 +137,7 @@ export const useAuth = () => {
       setAuthState(prev => ({ ...prev, loading: false }));
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'An error occurred'
+        error: friendlyError(error)
       };
     }
   }, []);
@@ -154,7 +165,7 @@ export const useAuth = () => {
           return { success: false, error: 'This email is already registered. Please sign in instead.' };
         }
 
-        return { success: false, error: error.message };
+        return { success: false, error: friendlyError(error) };
       }
 
       if (data.user) {
@@ -198,7 +209,7 @@ export const useAuth = () => {
       setAuthState(prev => ({ ...prev, loading: false }));
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'An error occurred'
+        error: friendlyError(error)
       };
     }
   }, []);
@@ -214,7 +225,7 @@ export const useAuth = () => {
 
       if (error) {
         setAuthState(prev => ({ ...prev, loading: false }));
-        return { success: false, error: error.message };
+        return { success: false, error: friendlyError(error) };
       }
 
       if (data.user) {
@@ -228,7 +239,7 @@ export const useAuth = () => {
       setAuthState(prev => ({ ...prev, loading: false }));
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'An error occurred'
+        error: friendlyError(error)
       };
     }
   }, []);
@@ -245,7 +256,7 @@ export const useAuth = () => {
       setAuthState(prev => ({ ...prev, loading: false }));
 
       if (error) {
-        return { success: false, error: error.message };
+        return { success: false, error: friendlyError(error) };
       }
 
       return { success: true };
@@ -253,7 +264,7 @@ export const useAuth = () => {
       setAuthState(prev => ({ ...prev, loading: false }));
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'An error occurred'
+        error: friendlyError(error)
       };
     }
   }, []);
@@ -269,7 +280,7 @@ export const useAuth = () => {
       setAuthState(prev => ({ ...prev, loading: false }));
 
       if (error) {
-        return { success: false, error: error.message };
+        return { success: false, error: friendlyError(error) };
       }
 
       return { success: true };
@@ -277,7 +288,7 @@ export const useAuth = () => {
       setAuthState(prev => ({ ...prev, loading: false }));
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'An error occurred'
+        error: friendlyError(error)
       };
     }
   }, []);
